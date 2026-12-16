@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapright Plumbing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1450d2;--blue2:#0d3ea8;--sky:#e8f0ff;--yel:#ffd400;--ink:#0b1220;--soft:#4a5468;--wh:#fff;--line:#d8e2f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--wh);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.02;margin:0 0 .45em}
+h1{font-size:clamp(42px,6vw,60px)}h2{font-size:clamp(34px,4.4vw,48px)}h3{font-size:25px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--ink);color:#b7c2d6;font-size:13px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--wh);border-bottom:3px solid var(--yel)}
+header .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px "Barlow Condensed",sans-serif;text-decoration:none;color:var(--blue);white-space:nowrap}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;padding:10px 0;white-space:nowrap}nav a:hover{color:var(--blue)}
+@media(max-width:820px){nav{display:none}header .call{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;background:var(--yel);color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#ffe14d}.btn.b{background:var(--blue);color:#fff}.btn.b:hover{background:var(--blue2)}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.call svg{flex:none}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;overflow:hidden}
+.hero .txt{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.hero p{font-size:19px;color:#dbe6ff;max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 24px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:0;list-style:none;font-weight:600}
+.ticks li::before{content:"✓";color:var(--yel);margin-right:6px;font-weight:800}
+.hero svg{width:100%;height:auto;display:block;align-self:end}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.hero svg{max-width:640px;margin:0 auto}}
+.sos{background:var(--yel)}
+.sos .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:20px max(5vw,16px);max-width:none;justify-content:center}
+.sos b{font:800 28px "Barlow Condensed",sans-serif}
+.sos span{font-weight:500}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:28px}
+.svc{border:2px solid var(--line);border-radius:14px;padding:24px;display:flex;gap:18px;align-items:flex-start}
+.svc .ic{flex:none;width:52px;height:52px;border-radius:12px;background:var(--sky);display:grid;place-items:center}
+.svc p{color:var(--soft);margin:0}
+.svc h3{margin-bottom:4px}
+.pricebox{background:var(--sky)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:18px}}
+.plist{background:#fff;border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 22px;border-top:1px solid var(--line);align-items:center}
+.prow:first-child{border-top:0}
+.prow span small{display:block;color:var(--soft);font-size:15px}
+.prow b{font:800 30px "Barlow Condensed",sans-serif;color:var(--blue);white-space:nowrap}
+.note{color:var(--soft);font-size:15px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin-top:28px}
+.step{padding:22px 22px 22px 0;border-top:6px solid var(--blue);margin-right:16px}
+.step b{font:800 54px "Barlow Condensed",sans-serif;color:var(--yel);-webkit-text-stroke:2px var(--blue);line-height:1;display:block;margin:12px 0 8px}
+.step p{color:var(--soft);margin:0}
+.area{background:var(--ink);color:#fff}
+.area p{color:#b7c2d6}
+.subs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.subs li{background:#1a2438;border-radius:999px;padding:8px 16px;font-weight:600}
+.subs li.y{background:var(--yel);color:var(--ink)}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.promise div{background:#1a2438;border-radius:14px;padding:20px}
+.promise h3{color:var(--yel);font-size:24px;margin-bottom:6px}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact dl{margin:20px 0}.contact dt{font-size:15px;color:var(--soft);font-weight:600}.contact dd{margin:0 0 14px;font-size:20px;font-weight:600}
+form{background:#fff;border:2px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;padding:12px 14px;border:2px solid #c4d1ea;border-radius:8px;background:#fff;color:var(--ink);min-height:50px}
+textarea{min-height:100px;resize:vertical}
+.urg{display:flex;flex-wrap:wrap;gap:8px}
+.urg label{display:flex;align-items:center;gap:8px;margin:0;border:2px solid #c4d1ea;border-radius:8px;padding:0 14px;min-height:48px;cursor:pointer}
+.urg input{width:auto;min-height:0;accent-color:var(--blue)}
+.ok{display:none;grid-column:1/-1;background:var(--yel);border-radius:10px;padding:14px;font-weight:600}
+footer{background:var(--blue2);color:#cddbff;padding:32px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:#fff;font:800 22px "Barlow Condensed",sans-serif}
+</style>
+</head>
+<body>
+<div class="demo"><a href="index.html" style="color:inherit">&larr; Back to portfolio</a> &middot; Sample website made for a web design portfolio. Tapright Plumbing is a fictional business.</div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#1450d2"/><path d="M8 12h12a4 4 0 0 1 4 4v3" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M24 23c-1.6 2.2-2.4 3.6-2.4 4.6a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.4-2.4-4.6z" fill="#ffd400"/></svg>Tapright Plumbing</a>
+  <nav><a href="#services">Services</a><a href="#prices">Prices</a><a href="#area">Areas</a><a href="#book">Book</a></nav>
+  <a class="btn b call" href="#book"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" fill="#fff"/></svg>0491 570 156</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <h1>Local plumbers who turn up on time and quote before they start</h1>
+    <p>Blocked drains, burst pipes, hot water and bathroom work across Sydney's Inner West. Licensed and insured, with the price agreed before any work begins.</p>
+    <div class="ctas"><a class="btn" href="#book">Book a plumber</a><a class="btn o" href="#prices">See prices</a></div>
+    <ul class="ticks"><li>Same-day jobs</li><li>2-hour arrival windows</li><li>12-month workmanship guarantee</li></ul>
+  </div>
+  <svg viewBox="0 0 660 470" aria-hidden="true">
+    <defs><linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd3ff"/><stop offset="1" stop-color="#7fa6ef"/></linearGradient></defs>
+    <circle cx="470" cy="160" r="150" fill="#2b63dc"/>
+    <!-- houses -->
+    <g fill="#2b63dc"><rect x="40" y="160" width="140" height="180"/><path d="M30 165 L110 100 L190 165Z"/><rect x="200" y="200" width="120" height="140"/><path d="M190 205 L260 150 L330 205Z"/></g>
+    <g fill="#3d72e3"><rect x="70" y="200" width="34" height="40" rx="3"/><rect x="124" y="200" width="34" height="40" rx="3"/><rect x="230" y="230" width="30" height="36" rx="3"/></g>
+    <!-- pipes -->
+    <g stroke="#ffd400" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M590 60 V150 H520"/></g>
+    <g fill="#ffd400"><rect x="575" y="140" width="30" height="20" rx="4"/></g>
+    <path d="M520 150 v0" stroke="#ffd400" stroke-width="14"/>
+    <path d="M512 168 c-6 9 -9 14 -9 18 a9 9 0 0 0 18 0 c0 -4 -3 -9 -9 -18z" fill="#bfe1ff"/>
+    <!-- road -->
+    <rect x="0" y="370" width="660" height="100" fill="#0d3ea8"/>
+    <g fill="#ffd400"><rect x="20" y="430" width="70" height="8" rx="4"/><rect x="150" y="430" width="70" height="8" rx="4"/><rect x="280" y="430" width="70" height="8" rx="4"/><rect x="410" y="430" width="70" height="8" rx="4"/><rect x="540" y="430" width="70" height="8" rx="4"/></g>
+    <!-- van -->
+    <g transform="translate(150 210)">
+      <ellipse cx="200" cy="178" rx="215" ry="14" fill="#082c7a"/>
+      <path d="M0 40 Q0 20 20 20 H290 Q312 20 324 40 L380 100 Q392 112 392 130 V160 Q392 170 382 170 H10 Q0 170 0 160Z" fill="#fff"/>
+      <path d="M0 120 H392 V160 Q392 170 382 170 H10 Q0 170 0 160Z" fill="#dfe7f7"/>
+      <path d="M296 34 H318 L366 96 H296Z" fill="url(#win)"/>
+      <rect x="0" y="92" width="290" height="20" fill="#ffd400"/>
+      <text x="22" y="76" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="40" fill="#1450d2">Tapright</text>
+      <text x="22" y="108" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="17" fill="#0b1220">PLUMBING · 0491 570 156</text>
+      <path d="M284 40 V160" stroke="#c9d5ee" stroke-width="3"/>
+      <rect x="300" y="108" width="20" height="6" rx="3" fill="#9fb2d6"/>
+      <rect x="376" y="112" width="16" height="12" rx="3" fill="#ffd400"/>
+      <!-- ladder -->
+      <g stroke="#9fb2d6" stroke-width="5" stroke-linecap="round"><path d="M30 12 H260M30 2 H260"/><path d="M60 2 V12M110 2 V12M160 2 V12M210 2 V12"/></g>
+      <g><circle cx="80" cy="170" r="30" fill="#0b1220"/><circle cx="80" cy="170" r="13" fill="#9fb2d6"/><circle cx="320" cy="170" r="30" fill="#0b1220"/><circle cx="320" cy="170" r="13" fill="#9fb2d6"/></g>
+    </g>
+    <!-- wrench -->
+    <g transform="translate(570 280) rotate(40)"><rect x="-8" y="0" width="16" height="110" rx="8" fill="#e8f0ff"/><path d="M-24 -8 a24 24 0 1 1 48 0 l-12 0 l0 -14 l-24 0 l0 14z" fill="#e8f0ff"/></g>
+  </svg>
+</section>
+
+<div class="sos"><div class="wrap"><b>Burst pipe or no hot water?</b><span>Emergency call-outs 24 hours a day, 7 days a week.</span><a class="btn b" href="#book">Call 0491 570 156</a></div></div>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What we fix</h2>
+  <p style="color:var(--soft);max-width:40em">Homes, strata and small shops. If it carries water or gas, we can usually sort it in one visit.</p>
+  <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section class="band pricebox" id="prices"><div class="wrap two">
+  <div><h2>Upfront prices</h2><p style="color:var(--soft)">We tell you the price on site before we start. If you say no, you only pay the call-out. Prices in AUD and include GST.</p><a class="btn b" href="#book">Get a quote</a></div>
+  <div><div class="plist" id="plist"></div><p class="note">Common job prices, including standard parts. Larger jobs get a written quote.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How a job works</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band area" id="area"><div class="wrap two">
+  <div><h2>Suburbs we cover</h2><p>Based in Marrickville, with vans across the Inner West every day. Highlighted suburbs get our fastest arrival times.</p><ul class="subs" id="subs"></ul></div>
+  <div class="promise" id="promise"></div>
+</div></section>
+
+<section class="band" id="book" style="background:var(--sky)"><div class="wrap contact">
+  <div><h2>Book a plumber</h2><p>Send us the details and we will call back to confirm a time. For emergencies, please call.</p>
+  <dl><dt>Phone, 24/7</dt><dd>0491 570 156</dd><dt>Email</dt><dd>jobs@tapright.example</dd><dt>Based in</dt><dd>Marrickville NSW</dd></dl></div>
+  <form id="f" novalidate>
+    <div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+    <div><label for="p">Mobile</label><input id="p" type="tel" autocomplete="tel"></div>
+    <div><label for="s">Suburb</label><input id="s" autocomplete="address-level2"></div>
+    <div><label for="j">Type of job</label><select id="j"><option>Blocked drain</option><option>Leaking tap or toilet</option><option>Hot water</option><option>Burst pipe</option><option>Gas</option><option>Bathroom or renovation</option><option>Something else</option></select></div>
+    <div class="full"><label>How soon?</label><div class="urg"><label><input type="radio" name="u" id="u1">Today, it's urgent</label><label><input type="radio" name="u" id="u2" checked>This week</label><label><input type="radio" name="u" id="u3">Just a quote</label></div></div>
+    <div class="full"><label for="m">What's happening?</label><textarea id="m"></textarea></div>
+    <div class="full"><button class="btn b" type="submit">Request a booking</button></div>
+    <div class="ok" id="ok">Thanks. This is a demo form, so nothing was sent.</div>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>Tapright Plumbing</b><br>Marrickville NSW</div><div>0491 570 156 · jobs@tapright.example</div><div>Licensed and insured</div></div></footer>
+
+<script>
+{
+const I=d=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1450d2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const svcs=[['<path d="M4 4v6a4 4 0 0 0 4 4h12"/><path d="M16 10l4 4-4 4"/>','Blocked drains','Camera inspection and high-pressure jetting to clear it properly.'],
+['<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 9h4M12 14v3"/>','Hot water','Repairs and same-day replacement of gas, electric and heat-pump systems.'],
+['<path d="M12 3c-3 4.5-5 7.5-5 10a5 5 0 0 0 10 0c0-2.5-2-5.5-5-10z"/>','Leaks and burst pipes','Leaking taps, toilets and hidden leaks found and fixed.'],
+['<path d="M12 3c2 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7z"/>','Gas fitting','Cooktops, heaters and gas leak checks by a licensed gasfitter.'],
+['<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/>','Bathrooms','Renovation rough-in and fit-off, new toilets, basins and showers.'],
+['<path d="M3 21h18M6 21V10l6-5 6 5v11"/><path d="M10 21v-5h4v5"/>','Strata and shops','Maintenance for strata buildings, cafes and small businesses.']];
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic">${I(s[0])}</div><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('');
+const pl=[['Call-out and first 30 minutes','Weekdays, 7am to 5pm','$99'],['Clear a blocked drain','With camera check','from $260'],['Replace a tap washer or cartridge','Most kitchen and bathroom taps','from $150'],['Fix a running toilet','New inlet or outlet valve','from $220'],['Supply and install hot water','250L electric, old unit removed','from $1,890'],['After-hours emergency call-out','Nights, weekends and public holidays','$220']];
+document.getElementById('plist').innerHTML=pl.map(p=>`<div class="prow"><span>${p[0]}<small>${p[1]}</small></span><b>${p[2]}</b></div>`).join('');
+const st=[['Call or book online','Tell us what is wrong and where.'],['2-hour window','We text when the plumber is on the way.'],['Price first','You approve the price before work starts.'],['Clean finish','We tidy up and guarantee the work for 12 months.']];
+document.getElementById('steps').innerHTML=st.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const subs=['Marrickville','Newtown','Dulwich Hill','Petersham','Leichhardt','Annandale','Stanmore','Enmore','Ashfield','Summer Hill','Balmain','Rozelle','Earlwood','Tempe'];
+const near=new Set(['Marrickville','Newtown','Dulwich Hill','Petersham','Stanmore','Enmore']);
+document.getElementById('subs').innerHTML=subs.map(s=>`<li${near.has(s)?' class="y"':''}>${s}</li>`).join('');
+const pr=[['On time','Arrival inside your 2-hour window, or we text you first.'],['No surprises','Fixed price agreed before any work starts.'],['Tidy','Drop sheets down and mess taken away.'],['Guaranteed','12 months on workmanship, plus the maker\'s warranty on parts.']];
+document.getElementById('promise').innerHTML=pr.map(p=>`<div><h3>${p[0]}</h3><p style="margin:0">${p[1]}</p></div>`).join('');
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';f.reset()});
+}
+</script>
+</body>
+</html>

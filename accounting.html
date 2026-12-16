@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline Accounting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14161a;--soft:#5a6068;--teal:#0b5d63;--teal2:#0e7a82;--mist:#e8f2f2;--coral:#ff6b4a;--line:#dde3e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.demo{background:var(--ink);color:#cfd6d8;font-size:13px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Libre Caslon Text",Georgia,serif;text-decoration:none;white-space:nowrap}
+.logo svg{flex:none}
+nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto}
+nav a{text-decoration:none;color:var(--soft);font-weight:500;white-space:nowrap;padding:10px 0}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--teal2)}.btn.alt{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:760px){nav{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(640px,82vh)}
+.hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .txt p{font-size:18px;color:var(--soft);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 28px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--soft);font-size:15px;padding:0;margin:0;list-style:none}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:2px}
+.art{background:var(--teal);display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden}
+.art svg{width:100%;max-width:620px;height:auto}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.art{order:-1;padding:20px;max-height:380px}.art svg{max-height:340px}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.svc{padding:28px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--mist);display:grid;place-items:center;margin-bottom:18px}
+.svc p{color:var(--soft);margin:0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:end;margin-bottom:40px}
+.intro p{color:var(--soft);font-size:18px;margin:0}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:12px}}
+.mist{background:var(--mist)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;counter-reset:s}
+.step{padding:24px 24px 24px 0;border-top:3px solid var(--teal);margin-right:20px}
+.step b{display:block;font:400 48px "Libre Caslon Text",Georgia,serif;color:var(--teal);line-height:1;margin:14px 0 12px}
+.step p{color:var(--soft);margin:0}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:stretch}
+.plan{border-radius:20px;padding:30px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.plan.hot{background:var(--teal);color:#fff;border-color:var(--teal)}
+.plan .amt{font:400 46px "Libre Caslon Text",Georgia,serif;line-height:1;margin:14px 0 4px}
+.plan small{color:var(--soft);font-size:14px}.plan.hot small{color:#bfe0e2}
+.plan ul{padding:0;margin:20px 0 26px;list-style:none;flex:1}
+.plan li{padding:9px 0;border-top:1px solid var(--line)}.plan.hot li{border-color:rgba(255,255,255,.2)}
+.plan.hot .btn{background:#fff;color:var(--teal)}
+.tag{display:inline-block;background:var(--coral);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:3px 12px;align-self:flex-start}
+.dates{background:var(--ink);color:#fff}
+.dates .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #2e3237}
+.dates .row b{font:400 26px "Libre Caslon Text",Georgia,serif;color:#7fd3d8}
+.dates .row span{color:#c8cdd2}
+.dates .note{color:#8b939b;font-size:14px;margin-top:18px}
+@media(max-width:560px){.dates .row{grid-template-columns:1fr;gap:4px}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.person{background:var(--mist);border-radius:18px;padding:22px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 22px "Libre Caslon Text",Georgia,serif;margin-bottom:14px}
+.person p{color:var(--soft);font-size:15px;margin:0}
+.reviews{margin-top:28px;border:2px dashed #9fc3c5;border-radius:18px;padding:22px;color:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.contact dl{margin:24px 0 0}.contact dt{font-size:14px;color:var(--soft)}.contact dd{margin:0 0 16px;font-size:18px;font-weight:500}
+form{background:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1px solid #c3cbcd;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;grid-column:1/-1;background:var(--mist);border-radius:12px;padding:14px;color:var(--teal);font-weight:500}
+footer{background:var(--teal);color:#d4ecee;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<div class="demo"><a href="index.html" style="color:inherit">&larr; Back to portfolio</a> &middot; Sample website made for a web design portfolio. Ledgerline Accounting is a fictional business.</div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#0b5d63"/><path d="M8 21V9M8 21h14M12 17l4-4 3 3 4-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Ledgerline</a>
+  <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Book a call</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <h1>Tax, BAS and bookkeeping, sorted for the year</h1>
+    <p>A small accounting practice in Parramatta for sole traders, families and businesses with up to 20 staff. Fixed fees, plain answers, and one accountant who knows your file.</p>
+    <div class="ctas"><a class="btn" href="#contact">Book a free 20-minute call</a><a class="btn alt" href="#pricing">See our fees</a></div>
+    <ul class="ticks"><li>Fees agreed before we start</li><li>Reply within one business day</li><li>Xero and MYOB</li></ul>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 600 480">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10737a"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
+        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9ea"/></linearGradient>
+      </defs>
+      <rect width="600" height="480" fill="url(#g1)"/>
+      <circle cx="470" cy="90" r="120" fill="#0e6b72"/>
+      <rect x="40" y="350" width="520" height="22" rx="6" fill="#084a4f"/>
+      <rect x="40" y="340" width="520" height="16" rx="6" fill="#d7e6e7"/>
+      <!-- chart card -->
+      <g transform="translate(330 60) rotate(4)">
+        <rect x="8" y="12" width="210" height="170" rx="14" fill="#073f43" opacity=".5"/>
+        <rect width="210" height="170" rx="14" fill="#fff"/>
+        <text x="20" y="34" font-family="Inter,sans-serif" font-size="14" fill="#5a6068">Cash flow</text>
+        <rect x="24" y="110" width="24" height="40" rx="4" fill="#b9dadc"/>
+        <rect x="62" y="92" width="24" height="58" rx="4" fill="#b9dadc"/>
+        <rect x="100" y="98" width="24" height="52" rx="4" fill="#b9dadc"/>
+        <rect x="138" y="70" width="24" height="80" rx="4" fill="#0b5d63"/>
+        <rect x="176" y="52" width="24" height="98" rx="4" fill="#ff6b4a"/>
+        <path d="M30 100 L74 82 L112 88 L150 60 L188 42" stroke="#14161a" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      </g>
+      <!-- tax return document -->
+      <g transform="translate(70 120) rotate(-6)">
+        <rect x="10" y="14" width="230" height="250" rx="8" fill="#073f43" opacity=".45"/>
+        <rect width="230" height="250" rx="8" fill="#fff"/>
+        <rect width="230" height="46" rx="8" fill="#e8f2f2"/><rect y="38" width="230" height="8" fill="#e8f2f2"/>
+        <text x="18" y="30" font-family="Libre Caslon Text,Georgia,serif" font-size="18" fill="#14161a">Tax return 2026</text>
+        <g fill="#d5dfe0"><rect x="18" y="66" width="120" height="8" rx="4"/><rect x="18" y="88" width="160" height="8" rx="4"/><rect x="18" y="110" width="100" height="8" rx="4"/><rect x="18" y="160" width="140" height="8" rx="4"/><rect x="18" y="182" width="90" height="8" rx="4"/></g>
+        <g fill="#0b5d63"><rect x="170" y="62" width="40" height="16" rx="3" opacity=".15"/><rect x="170" y="106" width="40" height="16" rx="3" opacity=".15"/></g>
+        <path d="M150 212 l12 12 l28 -30" stroke="#ff6b4a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- calculator -->
+      <g transform="translate(300 230)">
+        <rect x="8" y="10" width="130" height="118" rx="14" fill="#073f43" opacity=".5"/>
+        <rect width="130" height="118" rx="14" fill="#14161a"/>
+        <rect x="12" y="12" width="106" height="28" rx="6" fill="#bfe3c9"/>
+        <text x="110" y="32" text-anchor="end" font-family="Inter,sans-serif" font-size="15" fill="#14161a">4,820.00</text>
+        <g fill="#3a3f46"><rect x="12" y="50" width="22" height="16" rx="4"/><rect x="40" y="50" width="22" height="16" rx="4"/><rect x="68" y="50" width="22" height="16" rx="4"/><rect x="12" y="72" width="22" height="16" rx="4"/><rect x="40" y="72" width="22" height="16" rx="4"/><rect x="68" y="72" width="22" height="16" rx="4"/><rect x="12" y="94" width="22" height="16" rx="4"/><rect x="40" y="94" width="22" height="16" rx="4"/><rect x="68" y="94" width="22" height="16" rx="4"/></g>
+        <rect x="96" y="50" width="22" height="60" rx="4" fill="#ff6b4a"/>
+      </g>
+      <!-- coffee -->
+      <g transform="translate(470 262)">
+        <ellipse cx="34" cy="80" rx="46" ry="9" fill="#084a4f"/>
+        <path d="M0 10 h68 l-8 70 h-52z" fill="url(#cup)"/>
+        <path d="M66 24 q24 4 14 30 q-6 10 -20 10" stroke="#dfe9ea" stroke-width="8" fill="none"/>
+        <ellipse cx="34" cy="10" rx="34" ry="8" fill="#6b4532"/>
+        <path d="M24 -24 q8 10 0 20 M42 -30 q8 12 0 22" stroke="#9fc8ca" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- pen -->
+      <g transform="translate(110 395) rotate(-14)"><rect width="150" height="12" rx="6" fill="#ff6b4a"/><path d="M150 0 l22 6 l-22 6z" fill="#14161a"/><rect x="18" width="8" height="12" fill="#c94f33"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="intro"><h2>What we look after</h2><p>Most clients hand us everything once a year. Others want us on the books every month. Either way, you know the price before we start.</p></div>
+  <div class="grid3" id="svcs"></div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <div class="intro"><h2>Fixed fees, in writing</h2><p>Prices include GST. Bigger or messier files get a quote first, so there are no surprise invoices.</p></div>
+  <div class="price" id="plans"></div>
+</div></section>
+
+<section class="band dates"><div class="wrap">
+  <h2>Dates worth knowing</h2>
+  <div id="dates"></div>
+  <p class="note">General dates from the ATO's published calendar. Clients of a registered tax agent usually get later lodgement dates, which we confirm for you.</p>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>A small practice, on purpose</h2>
+    <p>Ledgerline has two accountants and a bookkeeper. We keep the client list small enough that you always deal with the same person, who already knows your numbers.</p>
+    <p>We work from Parramatta and meet clients in person, by phone or on video, whichever suits.</p>
+    <div class="reviews"><strong>Client reviews</strong><br>Real Google reviews appear here once the site goes live.</div>
+  </div>
+  <div class="people">
+    <div class="person"><div class="av">PN</div><h3>Priya Nair</h3><p>Principal accountant. Small business, trusts and property.</p></div>
+    <div class="person"><div class="av">DW</div><h3>Daniel Wong</h3><p>Accountant. Sole traders, contractors and first tax returns.</p></div>
+    <div class="person" style="grid-column:1/-1"><div class="av" style="background:#ff6b4a">MR</div><h3>Mia Russo</h3><p>Bookkeeper. Monthly reconciliations, payroll and BAS prep in Xero.</p></div>
+  </div>
+</div></section>
+
+<section class="band mist" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Book a free 20-minute call</h2>
+    <p>Tell us a little about your situation and we will call you back within one business day.</p>
+    <dl><dt>Phone</dt><dd>(02) 5550 1824</dd><dt>Email</dt><dd>hello@ledgerline.example</dd><dt>Office</dt><dd>Parramatta NSW, by appointment</dd><dt>Hours</dt><dd>Mon to Fri, 8:30am to 5:30pm</dd></dl>
+  </div>
+  <form id="f" novalidate>
+    <div><label for="n">Name</label><input id="n" autocomplete="name" required></div>
+    <div><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
+    <div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div>
+    <div><label for="t">I need help with</label><select id="t"><option>Personal tax return</option><option>Sole trader or contractor</option><option>Small business</option><option>Bookkeeping and BAS</option><option>Something else</option></select></div>
+    <div class="full"><label for="m">Anything we should know?</label><textarea id="m"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Request a call</button></div>
+    <div class="ok" id="ok">Thanks. This is a demo form, so nothing was sent.</div>
+  </form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:40px"><div class="wrap">
+  <div><b>Ledgerline Accounting</b><br>Parramatta NSW</div>
+  <div>(02) 5550 1824<br>hello@ledgerline.example</div>
+  <div>Prices in AUD and include GST.</div>
+</div></footer>
+
+<script>
+{
+const ic={
+tax:'<path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7M9 16h5" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+bas:'<rect x="4" y="5" width="16" height="15" rx="2" stroke="#0b5d63" stroke-width="2" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#0b5d63" stroke-width="2"/>',
+book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11" stroke="#0b5d63" stroke-width="2" fill="none"/>',
+pay:'<circle cx="9" cy="8" r="3.5" stroke="#0b5d63" stroke-width="2" fill="none"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 6h5M18.5 3.5v5" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linecap="round"/>',
+co:'<path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+plan:'<path d="M4 18l5-6 4 3 7-9" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h5v5" stroke="#0b5d63" stroke-width="2" fill="none"/>'};
+const svcs=[
+['tax','Tax returns','Individuals, sole traders, partnerships, companies and trusts, lodged electronically.'],
+['bas','BAS and GST','Quarterly or monthly activity statements prepared, checked and lodged on time.'],
+['book','Bookkeeping','Monthly reconciliations in Xero or MYOB, so your numbers are always current.'],
+['pay','Payroll and super','Single Touch Payroll, super guarantee and end-of-year finalisation.'],
+['co','Business setup','ABN, company or trust structure, GST registration and a chart of accounts that makes sense.'],
+['plan','Planning and advice','Cash flow forecasts, budgets and a mid-year check before 30 June.']];
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const steps=[['Free call','A 20-minute call to understand your situation and what you need.'],['Fixed quote','A written fee before any work starts. No hourly surprises.'],['Upload once','Send documents through a secure portal, or drop them in.'],['Done and lodged','We prepare, explain the result, and lodge once you approve.']];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const plans=[
+['Individual tax return','$220','per return',['Salary, deductions and rental property','Prior-year returns available','Refund estimate before lodging'],0],
+['Sole trader','$480','per year',['Business schedule and tax return','Quarterly BAS from $120 each','Year-round email questions'],1],
+['Small business','$390','per month',['Monthly bookkeeping in Xero','BAS, payroll and super','Company or trust return included'],0]];
+document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p[4]?' hot':''}">${p[4]?'<span class="tag">Most popular</span>':''}<h3 style="margin-top:${p[4]?14:0}px">${p[0]}</h3><div class="amt">${p[1]}</div><small>${p[2]}</small><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[4]?'':' alt'}" href="#contact">Get started</a></div>`).join('');
+const dates=[['30 June','End of the financial year. A good time for a pre-June planning check.'],['28 July','Quarter 4 BAS due for businesses that lodge themselves.'],['31 October','Individual tax returns due if you lodge yourself.']];
+document.getElementById('dates').innerHTML=dates.map(d=>`<div class="row"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('');
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.n.value||!f.e.value){(f.n.value?f.e:f.n).focus();return}document.getElementById('ok').style.display='block';f.reset()});
+}
+</script>
+</body>
+</html>

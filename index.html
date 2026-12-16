@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&family=Libre+Caslon+Text&family=Geist:wght@500&family=Fredoka:wght@600&family=Space+Grotesk:wght@500&family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--soft:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e3e3e3,#2a2a2a);--card:light-dark(#f4f4f4,#181818);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Arial,sans-serif;font-stretch:112%;font-weight:800;line-height:1.02;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:24px}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end}
+.intro p{font-size:18px;color:var(--soft);margin:0}
+@media(max-width:820px){.intro{grid-template-columns:1fr;gap:12px}}
+.count{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:2px solid var(--ink)}
+.count div{font-size:15px;color:var(--soft)}
+.count b{display:block;font:800 52px Archivo,sans-serif;font-stretch:112%;color:var(--ink);line-height:1}
+.count b span{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,3vw,36px)}
+.site{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.site:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+.frame{border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 14px 34px rgba(0,0,0,.12);transition:transform .2s}
+.site:hover .frame{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}.site:hover .frame{transform:none}}
+.bar{background:#d9d9d9;height:28px;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#b2b2b2}
+.bar span{margin-left:10px;flex:1;height:14px;border-radius:7px;background:#ececec;font:11px/14px Arial,sans-serif;color:#777;padding:0 8px;overflow:hidden;white-space:nowrap}
+.shot{aspect-ratio:16/10;position:relative;overflow:hidden}
+.nav{height:12%;display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.nav b{font-size:clamp(11px,1.3vw,14px)}
+.nav u{text-decoration:none;font-size:10px;padding:3px 9px;border-radius:99px}
+.hd{position:absolute;left:5%;top:20%;width:46%}
+.hd strong{display:block;font-size:clamp(15px,2vw,22px);line-height:1.05;margin-bottom:7px}
+.hd em{display:block;height:5px;border-radius:3px;margin:4px 0;opacity:.35;background:currentColor}
+.hd s{display:inline-block;margin-top:10px;text-decoration:none;font-size:10px;padding:5px 10px;border-radius:99px}
+.pic{position:absolute;right:0;top:12%;bottom:0;width:44%}
+.meta{padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.meta h3{margin:0}
+.meta .go{font-weight:600;color:var(--red);white-space:nowrap;padding-top:4px}
+.meta p{grid-column:1/-1;color:var(--soft);margin:4px 0 8px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--soft)}
+.sw{display:flex;gap:4px;grid-column:1/-1;margin-bottom:6px}
+.sw i{width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.incl{background:var(--ink);color:var(--bg)}
+.incl .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px;margin-top:20px}
+.incl .rows div{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.incl .rows b{display:block;font-size:18px}
+.incl .rows span{opacity:.72}
+.note{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<section class="band top"><div class="wrap">
+  <div class="intro">
+    <h1>Websites for local businesses</h1>
+    <p>Five sample sites, each designed for a different kind of business. Open one to see the full page on a computer or phone.</p>
+  </div>
+  <div class="count">
+    <div><b>5<span>.</span></b>industries</div>
+    <div><b>1<span>.</span></b>page each, ready to launch</div>
+    <div><b>5<span>.</span></b>distinct designs</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:28px">All five businesses, names, prices and contact details are fictional samples.</p>
+</div></section>
+
+<section class="band incl"><div class="wrap">
+  <h2>Every site includes</h2>
+  <div class="rows" id="incl"></div>
+</div></section>
+</main>
+
+<script>
+{
+const S=[
+{name:'Ledgerline Accounting',kind:'Accountant',url:'accounting.html',host:'ledgerline.example',
+ desc:'A calm, trustworthy practice site with fixed-fee pricing, key tax dates and a call booking form.',
+ tags:['Fee table','Tax dates','Team profiles'],sw:['#0b5d63','#ffffff','#ff6b4a','#14161a'],
+ bg:'#fff',ink:'#14161a',font:'"Libre Caslon Text",Georgia,serif',navbg:'#fff',btn:['#0b5d63','#fff'],title:'Tax, BAS and bookkeeping, sorted',picbg:'#0b5d63',
+ pic:'<rect x="20" y="30" width="70" height="86" rx="4" fill="#fff" transform="rotate(-6 55 73)"/><rect x="80" y="20" width="70" height="56" rx="5" fill="#fff" transform="rotate(4 115 48)"/><rect x="92" y="54" width="8" height="16" fill="#b9dadc"/><rect x="104" y="46" width="8" height="24" fill="#0b5d63"/><rect x="116" y="38" width="8" height="32" fill="#ff6b4a"/><rect x="96" y="82" width="44" height="40" rx="5" fill="#14161a"/><rect x="100" y="86" width="36" height="9" rx="2" fill="#bfe3c9"/>'},
+{name:'Northpoint Advisory',kind:'Consultant',url:'consulting.html',host:'northpoint.example',
+ desc:'A sharp strategy firm site with a progress-scale hero, a 12-week project timeline and fixed project prices.',
+ tags:['Project timeline','Pricing','Fit checklist'],sw:['#e9eaec','#111214','#ff4f00','#ffffff'],
+ bg:'#e9eaec',ink:'#111214',font:'Geist,Arial,sans-serif',navbg:'#111214',navink:'#fff',btn:['#ff4f00','#fff'],title:'Clear plans for growing businesses',picbg:'#e9eaec',
+ pic:'<line x1="0" y1="80" x2="160" y2="80" stroke="#111214" stroke-width="2"/><rect x="0" y="77" width="110" height="6" fill="#ff4f00"/><g fill="#ff4f00" stroke="#111214" stroke-width="1.5"><circle cx="20" cy="80" r="5"/><circle cx="60" cy="80" r="5"/><circle cx="100" cy="80" r="5"/></g><circle cx="145" cy="80" r="7" fill="#fff" stroke="#111214" stroke-width="1.5"/><g stroke="#111214"><path d="M10 70v10M30 72v8M50 70v10M70 72v8M90 70v10M110 72v8M130 70v10"/></g><text x="0" y="46" font-family="Geist,Arial" font-size="20" fill="#111214">12 <tspan fill="#ff4f00">weeks</tspan></text>'},
+{name:'Brightside Tutoring',kind:'Tutoring',url:'tutoring.html',host:'brightside.example',
+ desc:'A bright, friendly centre site that parents trust, with subjects by year, an open-spots timetable and trial booking.',
+ tags:['Live timetable','Subjects','Trial booking'],sw:['#ffd23f','#2b59ff','#1d1b16','#fffaf0'],
+ bg:'#ffd23f',ink:'#1d1b16',font:'Fredoka,Arial,sans-serif',navbg:'#ffd23f',btn:['#2b59ff','#fff'],title:'Tutoring that builds confidence',picbg:'#ffd23f',
+ pic:'<circle cx="100" cy="50" r="40" fill="#ffe48a"/><rect x="0" y="110" width="170" height="20" fill="#e0a92a"/><rect x="100" y="84" width="56" height="10" rx="2" fill="#2b59ff"/><rect x="104" y="74" width="50" height="10" rx="2" fill="#ff6f59"/><rect x="100" y="64" width="54" height="10" rx="2" fill="#1d1b16"/><path d="M20 108 Q45 96 70 104 Q95 96 120 108 L120 112 L20 112Z" fill="#fff"/><path d="M70 104 V112" stroke="#cfc7b2"/>'},
+{name:'Circuitwise IT',kind:'IT services',url:'it-services.html',host:'circuitwise.example',
+ desc:'A modern managed IT site with a network illustration, response-time bars, a security checklist and per-user plans.',
+ tags:['Response times','Security checklist','Plans'],sw:['#06222e','#dff1f7','#ff2e7e','#ffffff'],
+ bg:'#dff1f7',ink:'#06222e',font:'"Space Grotesk",Arial,sans-serif',navbg:'#06222e',navink:'#fff',btn:['#ff2e7e','#fff'],title:'IT support without the jargon',picbg:'#06222e',
+ pic:'<path d="M30 30 L58 20 L86 30 V50 C86 66 72 76 58 82 C44 76 30 66 30 50Z" fill="#ff2e7e"/><path d="M46 50 l8 8 l16 -16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="110" y="40" width="40" height="80" rx="4" fill="#0f3b4d"/><g fill="#5ee0a0"><circle cx="118" cy="52" r="2.5"/><circle cx="118" cy="70" r="2.5"/><circle cx="118" cy="88" r="2.5"/></g><rect x="20" y="94" width="80" height="36" rx="4" fill="#dff1f7"/><rect x="25" y="98" width="70" height="26" rx="2" fill="#173f52"/>'},
+{name:'Tapright Plumbing',kind:'Plumber',url:'plumbing.html',host:'tapright.example',
+ desc:'A bold tradie site built to get calls, with a big phone button, an emergency banner, upfront prices and suburbs covered.',
+ tags:['Click to call','Price list','Service areas'],sw:['#1450d2','#ffd400','#0b1220','#ffffff'],
+ bg:'#1450d2',ink:'#fff',font:'"Barlow Condensed",Arial,sans-serif',navbg:'#fff',navink:'#1450d2',btn:['#ffd400','#0b1220'],title:'Local plumbers who turn up on time',picbg:'#1450d2',
+ pic:'<rect x="0" y="112" width="170" height="20" fill="#0d3ea8"/><path d="M14 74 Q14 64 24 64 H110 Q118 64 124 72 L146 96 Q150 100 150 106 V116 H14Z" fill="#fff"/><rect x="14" y="92" width="96" height="7" fill="#ffd400"/><path d="M114 70 H122 L140 94 H114Z" fill="#9fc0ff"/><circle cx="42" cy="118" r="11" fill="#0b1220"/><circle cx="124" cy="118" r="11" fill="#0b1220"/><text x="20" y="86" font-family="Barlow Condensed,Arial" font-weight="800" font-size="14" fill="#1450d2">Tapright</text>'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('grid').innerHTML=S.map(s=>`<a class="site" href="${s.url}">
+ <div class="frame"><div class="bar"><i></i><i></i><i></i><span>${esc(s.host)}</span></div>
+  <div class="shot" style="background:${s.bg};color:${s.ink};font-family:${esc(s.font)}">
+   <div class="nav" style="background:${s.navbg};color:${s.navink||s.ink}"><b>${esc(s.name.split(' ')[0])}</b><u style="background:${s.btn[0]};color:${s.btn[1]}">Contact</u></div>
+   <div class="hd"><strong>${esc(s.title)}</strong><em style="width:92%"></em><em style="width:70%"></em><s style="background:${s.btn[0]};color:${s.btn[1]}">Get started</s></div>
+   <svg class="pic" viewBox="0 0 170 132" preserveAspectRatio="xMidYMax slice" style="background:${s.picbg}">${s.pic}</svg>
+  </div></div>
+ <div class="meta"><div class="sw">${s.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div><h3>${esc(s.name)}</h3><span class="go">Open site</span><p><b style="color:var(--ink)">${esc(s.kind)}.</b> ${esc(s.desc)}</p><ul class="tags">${s.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+</a>`).join('');
+const inc=[['Works on any screen','Phone, tablet and desktop layouts tested at every width.'],['Clear call to action','A booking, call or quote button in the first screen and again at the end.'],['Contact or booking form','Ready to connect to your email or booking system.'],['Prices and services','Laid out so customers can decide without phoning first.'],['Fast and lightweight','One page, no heavy plugins, quick to load on mobile data.'],['Your brand','Colours, fonts and illustrations matched to your business.']];
+document.getElementById('incl').innerHTML=inc.map(i=>`<div><b>${i[0]}</b><span>${i[1]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
