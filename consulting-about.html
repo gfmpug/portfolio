@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Northpoint Advisory</title>
+<meta name="description" content="Meet the team at Northpoint Advisory.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/consulting.css">
+</head>
+<body>
+<div class="demo"><a href="index.html">&larr; Back to the portfolio</a> &middot; Northpoint Advisory is a fictional business made for a web design portfolio.</div>
+<header class="site"><div class="wrap">
+<a class="logo" href="consulting.html"><svg width="32" height="32" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 5 L18 16 L14 14 L10 16Z" fill="#ff4f00"/></svg><span>Northpoint</span></a>
+<nav class="main" aria-label="Main"><a href="consulting.html">Home</a><a href="consulting-services.html">Services</a><a href="consulting-approach.html">Approach</a><a href="consulting-pricing.html">Pricing</a><a href="consulting-about.html" aria-current="page">About</a><a href="consulting-contact.html">Contact</a></nav>
+<details class="mnav"><summary>Menu</summary><nav aria-label="Mobile"><a href="consulting.html">Home</a><a href="consulting-services.html">Services</a><a href="consulting-approach.html">Approach</a><a href="consulting-pricing.html">Pricing</a><a href="consulting-about.html" aria-current="page">About</a><a href="consulting-contact.html">Contact</a></nav></details>
+<a class="btn sm hcta" href="consulting-contact.html">Talk to us</a>
+</div></header>
+<main>
+<section class="phead "><div class="wrap"><div>
+<div class="crumb"><a href="consulting.html">Home</a> / About</div>
+<h1>Practical, not theoretical</h1><p class="lead">Northpoint is a two-person firm. We have both run operations inside growing businesses, so our plans come with the tools that make them stick.</p></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 320 260"><circle cx="110" cy="100" r="40" fill="#e9eaec"/><path d="M40 240c0-56 30-90 70-90s70 34 70 90z" fill="#e9eaec"/><circle cx="220" cy="100" r="40" fill="#ff4f00"/><path d="M150 240c0-56 30-90 70-90s70 34 70 90z" fill="#ff4f00"/></svg></div></div></section><section class="band"><div class="wrap"><div class="grid" style="--min:320px">
+<div class="card"><div class="avatar" style="background:#111214;color:#ff4f00">JC</div><h3>James Calder</h3><p>Strategy and growth planning. Former operations lead in logistics and retail, now helps owners plan their next three years.</p></div>
+<div class="card"><div class="avatar" style="background:#ff4f00">AL</div><h3>Anika Lee</h3><p>Operations and systems. Process design, hiring plans and reporting that teams actually use.</p></div>
+</div></div></section>
+<section class="band dark"><div class="wrap"><h2>How we're different</h2><div class="grid" style="--min:240px;margin-top:28px">
+<div class="card"><h3>Small on purpose</h3><p>Four clients at a time, so you always get senior people.</p></div>
+<div class="card"><h3>Fixed prices</h3><p>No hourly billing and no surprise invoices.</p></div>
+<div class="card"><h3>We stay for the build</h3><p>Plans fail in the doing, so we help carry them out.</p></div>
+<div class="card"><h3>Local</h3><p>Based in North Sydney, working across NSW.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap"><div class="note"><b>Client stories</b><br>Real case studies and reviews from clients go here once the site goes live.</div></div></section>
+<section class="band tight ctaband pri"><div class="wrap"><div><h2>Want to meet first?</h2></div><a class="btn inv" href="consulting-contact.html">Book a discovery call</a></div></section>
+</main>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="consulting.html"><svg width="32" height="32" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 5 L18 16 L14 14 L10 16Z" fill="#ff4f00"/></svg><span>Northpoint</span></a><p>Strategy and operations consulting for owner-led businesses across Sydney and regional NSW.</p></div>
+<div><h4>Pages</h4><ul><li><a href="consulting.html">Home</a></li><li><a href="consulting-services.html">Services</a></li><li><a href="consulting-approach.html">Approach</a></li><li><a href="consulting-pricing.html">Pricing</a></li><li><a href="consulting-about.html">About</a></li><li><a href="consulting-contact.html">Contact</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>(02) 5550 6610</li><li>hello@northpoint.example</li><li>North Sydney NSW</li></ul></div>
+<div><h4>Hours</h4><ul><li>Mon to Fri, 8am to 6pm</li><li>Workshops on site across NSW</li></ul></div>
+</div><div class="wrap legal"><span>&copy; 2026 Northpoint Advisory. A fictional business made for a web design portfolio.</span><span>Prices in AUD, excluding GST.</span></div></footer>
+<script>
+{
+document.querySelectorAll('form.demo-form').forEach(f=>{
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const req=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());
+    if(req){req.focus();return}
+    f.querySelector('.ok').classList.add('show');
+    f.reset();
+  });
+});
+const q=new URLSearchParams(location.search);
+for(const [k,v] of q){const el=document.getElementById(k);if(el&&/^(INPUT|TEXTAREA)$/.test(el.tagName))el.value=v;else if(el&&el.tagName==='SELECT'){[...el.options].forEach(o=>{if(o.text===v)el.value=o.value})}}
+document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+}
+</script>
+</body>
+</html>

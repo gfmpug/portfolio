@@ -3,108 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ledgerline Accounting</title>
+<title>Ledgerline Accounting | Parramatta accountants</title>
+<meta name="description" content="Fixed-fee tax returns, BAS and bookkeeping in Parramatta.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#fff;--ink:#14161a;--soft:#5a6068;--teal:#0b5d63;--teal2:#0e7a82;--mist:#e8f2f2;--coral:#ff6b4a;--line:#dde3e4}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px}
-p{margin:0 0 1em}a{color:inherit}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.demo{background:var(--ink);color:#cfd6d8;font-size:13px;text-align:center;padding:7px 16px}
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px "Libre Caslon Text",Georgia,serif;text-decoration:none;white-space:nowrap}
-.logo svg{flex:none}
-nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto}
-nav a{text-decoration:none;color:var(--soft);font-weight:500;white-space:nowrap;padding:10px 0}
-nav a:hover{color:var(--teal)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;white-space:nowrap}
-.btn:hover{background:var(--teal2)}.btn.alt{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-@media(max-width:760px){nav{display:none}}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(640px,82vh)}
-.hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
-.hero .txt p{font-size:18px;color:var(--soft);max-width:34em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 28px}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--soft);font-size:15px;padding:0;margin:0;list-style:none}
-.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:2px}
-.art{background:var(--teal);display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden}
-.art svg{width:100%;max-width:620px;height:auto}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.art{order:-1;padding:20px;max-height:380px}.art svg{max-height:340px}}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.svc{padding:28px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--mist);display:grid;place-items:center;margin-bottom:18px}
-.svc p{color:var(--soft);margin:0}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:end;margin-bottom:40px}
-.intro p{color:var(--soft);font-size:18px;margin:0}
-@media(max-width:760px){.intro{grid-template-columns:1fr;gap:12px}}
-.mist{background:var(--mist)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;counter-reset:s}
-.step{padding:24px 24px 24px 0;border-top:3px solid var(--teal);margin-right:20px}
-.step b{display:block;font:400 48px "Libre Caslon Text",Georgia,serif;color:var(--teal);line-height:1;margin:14px 0 12px}
-.step p{color:var(--soft);margin:0}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:stretch}
-.plan{border-radius:20px;padding:30px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
-.plan.hot{background:var(--teal);color:#fff;border-color:var(--teal)}
-.plan .amt{font:400 46px "Libre Caslon Text",Georgia,serif;line-height:1;margin:14px 0 4px}
-.plan small{color:var(--soft);font-size:14px}.plan.hot small{color:#bfe0e2}
-.plan ul{padding:0;margin:20px 0 26px;list-style:none;flex:1}
-.plan li{padding:9px 0;border-top:1px solid var(--line)}.plan.hot li{border-color:rgba(255,255,255,.2)}
-.plan.hot .btn{background:#fff;color:var(--teal)}
-.tag{display:inline-block;background:var(--coral);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:3px 12px;align-self:flex-start}
-.dates{background:var(--ink);color:#fff}
-.dates .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid #2e3237}
-.dates .row b{font:400 26px "Libre Caslon Text",Georgia,serif;color:#7fd3d8}
-.dates .row span{color:#c8cdd2}
-.dates .note{color:#8b939b;font-size:14px;margin-top:18px}
-@media(max-width:560px){.dates .row{grid-template-columns:1fr;gap:4px}}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.person{background:var(--mist);border-radius:18px;padding:22px}
-.av{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 22px "Libre Caslon Text",Georgia,serif;margin-bottom:14px}
-.person p{color:var(--soft);font-size:15px;margin:0}
-.reviews{margin-top:28px;border:2px dashed #9fc3c5;border-radius:18px;padding:22px;color:var(--soft)}
-.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
-@media(max-width:820px){.contact{grid-template-columns:1fr}}
-.contact dl{margin:24px 0 0}.contact dt{font-size:14px;color:var(--soft)}.contact dd{margin:0 0 16px;font-size:18px;font-weight:500}
-form{background:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}
-form .full{grid-column:1/-1}
-@media(max-width:560px){form{grid-template-columns:1fr}}
-label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-input,select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1px solid #c3cbcd;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
-textarea{min-height:110px;resize:vertical}
-.ok{display:none;grid-column:1/-1;background:var(--mist);border-radius:12px;padding:14px;color:var(--teal);font-weight:500}
-footer{background:var(--teal);color:#d4ecee;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
-footer b{color:#fff}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/accounting.css">
 </head>
 <body>
-<div class="demo"><a href="index.html" style="color:inherit">&larr; Back to portfolio</a> &middot; Sample website made for a web design portfolio. Ledgerline Accounting is a fictional business.</div>
-<header><div class="wrap">
-  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#0b5d63"/><path d="M8 21V9M8 21h14M12 17l4-4 3 3 4-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Ledgerline</a>
-  <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#contact">Book a call</a>
+<div class="demo"><a href="index.html">&larr; Back to the portfolio</a> &middot; Ledgerline Accounting is a fictional business made for a web design portfolio.</div>
+<header class="site"><div class="wrap">
+<a class="logo" href="accounting.html"><svg width="34" height="34" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#0b5d63"/><path d="M8 21V9M8 21h14M12 17l4-4 3 3 4-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledgerline</span></a>
+<nav class="main" aria-label="Main"><a href="accounting.html" aria-current="page">Home</a><a href="accounting-services.html">Services</a><a href="accounting-pricing.html">Fees</a><a href="accounting-resources.html">Tax guide</a><a href="accounting-about.html">About</a><a href="accounting-contact.html">Contact</a></nav>
+<details class="mnav"><summary>Menu</summary><nav aria-label="Mobile"><a href="accounting.html" aria-current="page">Home</a><a href="accounting-services.html">Services</a><a href="accounting-pricing.html">Fees</a><a href="accounting-resources.html">Tax guide</a><a href="accounting-about.html">About</a><a href="accounting-contact.html">Contact</a></nav></details>
+<a class="btn sm hcta" href="accounting-contact.html">Book a call</a>
 </div></header>
+<main>
 
-<main id="top">
-<section class="hero">
-  <div class="txt">
-    <h1>Tax, BAS and bookkeeping, sorted for the year</h1>
-    <p>A small accounting practice in Parramatta for sole traders, families and businesses with up to 20 staff. Fixed fees, plain answers, and one accountant who knows your file.</p>
-    <div class="ctas"><a class="btn" href="#contact">Book a free 20-minute call</a><a class="btn alt" href="#pricing">See our fees</a></div>
-    <ul class="ticks"><li>Fees agreed before we start</li><li>Reply within one business day</li><li>Xero and MYOB</li></ul>
-  </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 600 480">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Tax, BAS and bookkeeping, sorted for the year</h1>
+<p class="lead">A small accounting practice in Parramatta for sole traders, families and businesses with up to 20 staff. Fixed fees, plain answers, and one accountant who knows your file.</p>
+<div class="ctas"><a class="btn" href="accounting-contact.html">Book a free 20-minute call</a><a class="btn ghost" href="accounting-pricing.html" style="color:#0b5d63">See our fees</a></div>
+<ul class="facts"><li><b>Fixed</b>fees agreed up front</li><li><b>1 day</b>to reply to any email</li><li><b>Xero</b>and MYOB partners</li></ul>
+</div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 600 480">
       <defs>
         <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10737a"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
         <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9ea"/></linearGradient>
@@ -155,96 +77,62 @@ footer b{color:#fff}
       <!-- pen -->
       <g transform="translate(110 395) rotate(-14)"><rect width="150" height="12" rx="6" fill="#ff6b4a"/><path d="M150 0 l22 6 l-22 6z" fill="#14161a"/><rect x="18" width="8" height="12" fill="#c94f33"/></g>
     </svg>
-  </div>
-</section>
+<div class="chip" style="left:-10px;bottom:30px"><span class="dot"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Return lodged</b>Refund on its way</span></div>
+<div class="chip" style="right:6px;top:10px"><span class="dot"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b>BAS due 28 Jul</b>Reminder sent</span></div>
+</div></div></section>
 
-<section class="band" id="services"><div class="wrap">
-  <div class="intro"><h2>What we look after</h2><p>Most clients hand us everything once a year. Others want us on the books every month. Either way, you know the price before we start.</p></div>
-  <div class="grid3" id="svcs"></div>
+<section class="band"><div class="wrap">
+<div class="head2"><h2>What we look after</h2><p class="lead">Most clients hand us everything once a year. Others want us on the books every month. Either way, you know the price before we start.</p></div>
+<div class="grid" style="--min:280px"><div class="card"><div class="icb"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></div><h3>Tax returns</h3><p>Individuals, sole traders, partnerships, companies and trusts, lodged electronically.</p><a class="arrow" href="accounting-services.html#tax">Learn more</a></div><div class="card"><div class="icb"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>BAS and GST</h3><p>Quarterly or monthly activity statements prepared, checked and lodged on time.</p><a class="arrow" href="accounting-services.html#bas">Learn more</a></div><div class="card"><div class="icb"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><h3>Bookkeeping</h3><p>Monthly reconciliations in Xero or MYOB, so your numbers are always current.</p><a class="arrow" href="accounting-services.html#books">Learn more</a></div><div class="card"><div class="icb"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></svg></div><h3>Payroll and super</h3><p>Single Touch Payroll, super guarantee and end-of-year finalisation.</p><a class="arrow" href="accounting-services.html#payroll">Learn more</a></div><div class="card"><div class="icb"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Business setup</h3><p>ABN, company or trust structure, GST registration and a chart of accounts that makes sense.</p><a class="arrow" href="accounting-services.html#setup">Learn more</a></div><div class="card"><div class="icb"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div><h3>Planning and advice</h3><p>Cash flow forecasts, budgets and a mid-year check before 30 June.</p><a class="arrow" href="accounting-services.html#advice">Learn more</a></div></div>
 </div></section>
 
-<section class="band mist"><div class="wrap">
-  <h2>How it works</h2>
-  <div class="steps" id="steps"></div>
+<section class="band tint"><div class="wrap split">
+<div class="pic" aria-hidden="true"><svg viewBox="0 0 360 260"><rect x="20" y="20" width="320" height="220" rx="22" fill="#fff" stroke="#cfe0e1" stroke-width="2"/><g fill="#b9dadc"><rect x="60" y="150" width="34" height="60" rx="5"/><rect x="110" y="126" width="34" height="84" rx="5"/><rect x="160" y="138" width="34" height="72" rx="5"/></g><rect x="210" y="98" width="34" height="112" rx="5" fill="#0b5d63"/><rect x="260" y="70" width="34" height="140" rx="5" fill="#ff6b4a"/><path d="M70 136l50-26 50 12 50-40 50-28" stroke="#14161a" stroke-width="3" fill="none" stroke-dasharray="6 6"/><text x="50" y="58" font-family="Inter,sans-serif" font-size="18" fill="#596067">Profit by quarter</text></svg></div>
+<div><h2>Numbers you can actually use</h2><p class="lead">We don't just lodge and disappear. Every client gets a short plain-English summary of their year, with the two or three things worth changing.</p>
+<ul class="ticks"><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A one-page summary with every return</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mid-year check before 30 June</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Quarterly profit snapshot for business clients</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Email questions answered within a business day</span></li></ul>
+<a class="arrow" href="accounting-about.html">How we work with clients</a></div>
 </div></section>
 
-<section class="band" id="pricing"><div class="wrap">
-  <div class="intro"><h2>Fixed fees, in writing</h2><p>Prices include GST. Bigger or messier files get a quote first, so there are no surprise invoices.</p></div>
-  <div class="price" id="plans"></div>
+<section class="band"><div class="wrap">
+<h2>How it works</h2><p class="lead" style="margin-bottom:40px">Four steps from first call to lodged return.</p>
+<div class="steps"><div class="step"><span class="n">1</span><h3>Free call</h3><p>A 20-minute call to understand your situation and what you need.</p></div><div class="step"><span class="n">2</span><h3>Fixed quote</h3><p>A written fee before any work starts. No hourly surprises.</p></div><div class="step"><span class="n">3</span><h3>Upload once</h3><p>Send documents through a secure portal, or drop them in.</p></div><div class="step"><span class="n">4</span><h3>Done and lodged</h3><p>We prepare, explain the result, and lodge once you approve.</p></div></div>
 </div></section>
 
-<section class="band dates"><div class="wrap">
-  <h2>Dates worth knowing</h2>
-  <div id="dates"></div>
-  <p class="note">General dates from the ATO's published calendar. Clients of a registered tax agent usually get later lodgement dates, which we confirm for you.</p>
+<section class="band dark"><div class="wrap">
+<div class="head2"><h2>Dates worth knowing</h2><p>From the ATO's published calendar. Clients of a registered tax agent usually get later dates, which we confirm for you.</p></div>
+<div class="datebig"><b>30 June</b><span>End of the financial year. A good time for a planning check.</span><em>Every year</em></div>
+<div class="datebig"><b>28 July</b><span>Quarter 4 BAS due for businesses that lodge themselves.</span><em>Quarterly</em></div>
+<div class="datebig"><b>31 October</b><span>Individual tax returns due if you lodge yourself.</span><em>Every year</em></div>
+<p style="margin-top:28px"><a class="arrow" href="accounting-resources.html" style="color:#7fd3d8">See the full tax guide</a></p>
 </div></section>
 
-<section class="band" id="about"><div class="wrap about">
-  <div>
-    <h2>A small practice, on purpose</h2>
-    <p>Ledgerline has two accountants and a bookkeeper. We keep the client list small enough that you always deal with the same person, who already knows your numbers.</p>
-    <p>We work from Parramatta and meet clients in person, by phone or on video, whichever suits.</p>
-    <div class="reviews"><strong>Client reviews</strong><br>Real Google reviews appear here once the site goes live.</div>
-  </div>
-  <div class="people">
-    <div class="person"><div class="av">PN</div><h3>Priya Nair</h3><p>Principal accountant. Small business, trusts and property.</p></div>
-    <div class="person"><div class="av">DW</div><h3>Daniel Wong</h3><p>Accountant. Sole traders, contractors and first tax returns.</p></div>
-    <div class="person" style="grid-column:1/-1"><div class="av" style="background:#ff6b4a">MR</div><h3>Mia Russo</h3><p>Bookkeeper. Monthly reconciliations, payroll and BAS prep in Xero.</p></div>
-  </div>
+<section class="band"><div class="wrap">
+<div class="head2"><h2>Fixed fees, in writing</h2><p class="lead">Prices include GST. Bigger or messier files get a quote first.</p></div>
+<div class="plans"><div class="plan"><h3>Individual tax return</h3><div class="amt">$220</div><div class="per">per return</div><ul><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Salary, deductions and rental property</span></li><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Prior-year returns available</span></li><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Refund estimate before lodging</span></li></ul><a class="btn ghost" href="accounting-pricing.html">Compare plans</a></div><div class="plan hot"><span class="tag">Most popular</span><h3>Sole trader</h3><div class="amt">$480</div><div class="per">per year</div><ul><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Business schedule and tax return</span></li><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Quarterly BAS from $120 each</span></li><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Year-round email questions</span></li></ul><a class="btn" href="accounting-pricing.html">Compare plans</a></div><div class="plan"><h3>Small business</h3><div class="amt">$390</div><div class="per">per month</div><ul><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monthly bookkeeping in Xero</span></li><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>BAS, payroll and super</span></li><li><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Company or trust return included</span></li></ul><a class="btn ghost" href="accounting-pricing.html">Compare plans</a></div></div>
 </div></section>
+<section class="band tight ctaband pri"><div class="wrap"><div><h2>Tax time is easier with someone in your corner.</h2></div><a class="btn inv" href="accounting-contact.html">Book a free call</a></div></section>
 
-<section class="band mist" id="contact"><div class="wrap contact">
-  <div>
-    <h2>Book a free 20-minute call</h2>
-    <p>Tell us a little about your situation and we will call you back within one business day.</p>
-    <dl><dt>Phone</dt><dd>(02) 5550 1824</dd><dt>Email</dt><dd>hello@ledgerline.example</dd><dt>Office</dt><dd>Parramatta NSW, by appointment</dd><dt>Hours</dt><dd>Mon to Fri, 8:30am to 5:30pm</dd></dl>
-  </div>
-  <form id="f" novalidate>
-    <div><label for="n">Name</label><input id="n" autocomplete="name" required></div>
-    <div><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
-    <div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div>
-    <div><label for="t">I need help with</label><select id="t"><option>Personal tax return</option><option>Sole trader or contractor</option><option>Small business</option><option>Bookkeeping and BAS</option><option>Something else</option></select></div>
-    <div class="full"><label for="m">Anything we should know?</label><textarea id="m"></textarea></div>
-    <div class="full"><button class="btn" type="submit">Request a call</button></div>
-    <div class="ok" id="ok">Thanks. This is a demo form, so nothing was sent.</div>
-  </form>
-</div></section>
 </main>
-
-<footer class="band" style="padding-block:40px"><div class="wrap">
-  <div><b>Ledgerline Accounting</b><br>Parramatta NSW</div>
-  <div>(02) 5550 1824<br>hello@ledgerline.example</div>
-  <div>Prices in AUD and include GST.</div>
-</div></footer>
-
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="accounting.html"><svg width="34" height="34" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#0b5d63"/><path d="M8 21V9M8 21h14M12 17l4-4 3 3 4-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledgerline</span></a><p>A small accounting practice in Parramatta for sole traders, families and small businesses. Fixed fees, plain answers.</p></div>
+<div><h4>Pages</h4><ul><li><a href="accounting.html">Home</a></li><li><a href="accounting-services.html">Services</a></li><li><a href="accounting-pricing.html">Fees</a></li><li><a href="accounting-resources.html">Tax guide</a></li><li><a href="accounting-about.html">About</a></li><li><a href="accounting-contact.html">Contact</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>(02) 5550 1824</li><li>hello@ledgerline.example</li><li>Parramatta NSW, by appointment</li></ul></div>
+<div><h4>Hours</h4><ul><li>Mon to Fri, 8:30am to 5:30pm</li><li>Late nights in July and August</li></ul></div>
+</div><div class="wrap legal"><span>&copy; 2026 Ledgerline Accounting. A fictional business made for a web design portfolio.</span><span>Prices in AUD and include GST.</span></div></footer>
 <script>
 {
-const ic={
-tax:'<path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7M9 16h5" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linejoin="round"/>',
-bas:'<rect x="4" y="5" width="16" height="15" rx="2" stroke="#0b5d63" stroke-width="2" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#0b5d63" stroke-width="2"/>',
-book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11" stroke="#0b5d63" stroke-width="2" fill="none"/>',
-pay:'<circle cx="9" cy="8" r="3.5" stroke="#0b5d63" stroke-width="2" fill="none"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 6h5M18.5 3.5v5" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linecap="round"/>',
-co:'<path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linejoin="round"/>',
-plan:'<path d="M4 18l5-6 4 3 7-9" stroke="#0b5d63" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h5v5" stroke="#0b5d63" stroke-width="2" fill="none"/>'};
-const svcs=[
-['tax','Tax returns','Individuals, sole traders, partnerships, companies and trusts, lodged electronically.'],
-['bas','BAS and GST','Quarterly or monthly activity statements prepared, checked and lodged on time.'],
-['book','Bookkeeping','Monthly reconciliations in Xero or MYOB, so your numbers are always current.'],
-['pay','Payroll and super','Single Touch Payroll, super guarantee and end-of-year finalisation.'],
-['co','Business setup','ABN, company or trust structure, GST registration and a chart of accounts that makes sense.'],
-['plan','Planning and advice','Cash flow forecasts, budgets and a mid-year check before 30 June.']];
-document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24">${ic[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-const steps=[['Free call','A 20-minute call to understand your situation and what you need.'],['Fixed quote','A written fee before any work starts. No hourly surprises.'],['Upload once','Send documents through a secure portal, or drop them in.'],['Done and lodged','We prepare, explain the result, and lodge once you approve.']];
-document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-const plans=[
-['Individual tax return','$220','per return',['Salary, deductions and rental property','Prior-year returns available','Refund estimate before lodging'],0],
-['Sole trader','$480','per year',['Business schedule and tax return','Quarterly BAS from $120 each','Year-round email questions'],1],
-['Small business','$390','per month',['Monthly bookkeeping in Xero','BAS, payroll and super','Company or trust return included'],0]];
-document.getElementById('plans').innerHTML=plans.map(p=>`<div class="plan${p[4]?' hot':''}">${p[4]?'<span class="tag">Most popular</span>':''}<h3 style="margin-top:${p[4]?14:0}px">${p[0]}</h3><div class="amt">${p[1]}</div><small>${p[2]}</small><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[4]?'':' alt'}" href="#contact">Get started</a></div>`).join('');
-const dates=[['30 June','End of the financial year. A good time for a pre-June planning check.'],['28 July','Quarter 4 BAS due for businesses that lodge themselves.'],['31 October','Individual tax returns due if you lodge yourself.']];
-document.getElementById('dates').innerHTML=dates.map(d=>`<div class="row"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('');
-const f=document.getElementById('f');
-f.addEventListener('submit',e=>{e.preventDefault();if(!f.n.value||!f.e.value){(f.n.value?f.e:f.n).focus();return}document.getElementById('ok').style.display='block';f.reset()});
+document.querySelectorAll('form.demo-form').forEach(f=>{
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const req=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());
+    if(req){req.focus();return}
+    f.querySelector('.ok').classList.add('show');
+    f.reset();
+  });
+});
+const q=new URLSearchParams(location.search);
+for(const [k,v] of q){const el=document.getElementById(k);if(el&&/^(INPUT|TEXTAREA)$/.test(el.tagName))el.value=v;else if(el&&el.tagName==='SELECT'){[...el.options].forEach(o=>{if(o.text===v)el.value=o.value})}}
+document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
 }
 </script>
 </body>
